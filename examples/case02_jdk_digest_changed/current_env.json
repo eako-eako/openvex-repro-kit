@@ -1,0 +1,8 @@
+{
+  "artifact_digest": "sha256:app-release-1.4.0",
+  "deployment_scope": "prod-eu-central",
+  "container_digest": "sha256:debian-bookworm-20261201",
+  "jdk_version": "21.0.5-temurin",
+  "advisory_rev": "GHSA-demo-0001@rev1",
+  "source_digest": "sha256:src-commit-abc123"
+}

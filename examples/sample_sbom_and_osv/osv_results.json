@@ -1,0 +1,27 @@
+{
+  "results": [
+    {
+      "source": {
+        "path": "pom.xml",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "org.example:xml-helper",
+            "version": "2.1.0",
+            "ecosystem": "Maven"
+          },
+          "vulnerabilities": [
+            {
+              "id": "GHSA-demo-0001",
+              "modified": "2026-12-01T00:00:00Z",
+              "aliases": ["CVE-2026-00001"],
+              "summary": "Example advisory for offline correlation demo"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: Apache-2.0
+
+[project]
+name = "vexrepro"
+version = "0.1.0"
+description = "Offline deterministic OpenVEX re-review, SBOM correlation, and capability isolation kit"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+vexrepro = "vexrepro.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0,<9",
+]
+
+[build-system]
+requires = ["setuptools>=69,<81"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

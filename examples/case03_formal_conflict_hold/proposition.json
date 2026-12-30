@@ -1,0 +1,29 @@
+{
+  "proposition_id": "prop-case03-bounds",
+  "scope_ref": "prod-eu-central",
+  "artifact_digest": "sha256:app-release-1.4.0",
+  "sorts": {
+    "redirect_depth": "Int"
+  },
+  "assumptions": [
+    "redirect_depth >= 0",
+    "redirect_depth <= 3"
+  ],
+  "goal": "redirect_depth <= 5",
+  "coverage": {
+    "bit_width_modeled": true,
+    "overflow_modeled": true,
+    "null_semantics_modeled": true,
+    "exception_paths_modeled": true,
+    "aliasing_modeled": true,
+    "time_semantics_modeled": true,
+    "proof_ref": "audit-note-case03-v1"
+  },
+  "counterexample": {
+    "receipt_id": "runtime-ce-001",
+    "scope_ref": "prod-eu-central",
+    "artifact_digest": "sha256:app-release-1.4.0",
+    "reproduced": true,
+    "evidence_ref": "local-test-trace-001"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "env": {
+    "artifact_digest": "sha256:app-release-1.4.0",
+    "deployment_scope": "prod-eu-central",
+    "container_digest": "sha256:debian-bookworm-20261201",
+    "jdk_version": "17.0.12-temurin",
+    "advisory_rev": "GHSA-demo-0001@rev1",
+    "source_digest": "sha256:src-commit-abc123"
+  },
+  "advisory_id": "CVE-2026-00001",
+  "component_instance": "pkg:maven/org.example/xml-helper@2.1.0",
+  "component_present": true,
+  "class_loaded": true,
+  "method_reachable": false,
+  "product_applicable": false,
+  "truncated": false,
+  "has_positive_proof": true,
+  "auto_issued": false,
+  "status": "UNKNOWN"
+}
