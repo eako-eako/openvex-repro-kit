@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+# Reusable template: copy into your repository and point paths to your VEX records and current release environment.
+name: OpenVEX Re-Review Gate
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  vex-rereview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check OpenVEX suppressions against current build digests
+        env:
+          SOURCE_DATE_EPOCH: "1767052800"
+        run: |
+          PYTHONPATH=src python3 -m vexrepro.cli check \
+            --records examples/case01_unchanged_control/record.json \
+            --current-env examples/case01_unchanged_control/current_env.json \
+            --export-dir ./vex-bundle \
+            --author maintainer@example.org \
+            --product-name example-app \
+            --fail-on-reopened
+      - name: Validate exported OpenVEX v0.2.0 document
+        run: PYTHONPATH=src python3 -m vexrepro.cli validate-vex ./vex-bundle/openvex.v0.2.0.json
