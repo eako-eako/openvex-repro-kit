@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Offline CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run offline demo fixtures
+        run: PYTHONPATH=src python3 -m vexrepro.cli demo
+      - name: Run unit tests
+        run: |
+          python3 -m pip install pytest
+          pytest -q
